@@ -8,7 +8,7 @@ from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
 
 
-ORDER_HISTORY_URL = "https://www.cchobby.nl/sales/order/history/"
+ORDER_HISTORY_URL = "https://b2b.cchobby.nl/sales/order/history/"
 BACKEND_URL = os.getenv("BACKEND_URL", "http://31.97.78.137:3005")
 # BACKEND_URL = os.getenv("BACKEND_URL", "http://localhost:3005")
 
