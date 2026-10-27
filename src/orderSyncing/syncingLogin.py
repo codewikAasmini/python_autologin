@@ -1,5 +1,9 @@
 import os
 import time
+
+# Skip online chromedriver update lookup (saves 5-8s per launch)
+os.environ["SE_OFFLINE"] = "true"
+
 from selenium import webdriver
 from selenium.webdriver.common.by import By
 from selenium.webdriver.support.ui import WebDriverWait
@@ -9,7 +13,6 @@ from dotenv import load_dotenv
 from selenium.webdriver.chrome.service import Service
 from selenium.webdriver.chrome.options import Options
 from selenium.webdriver.remote.webdriver import WebDriver
-import os
 import subprocess
 
 load_dotenv()
@@ -19,8 +22,17 @@ LOGIN_URL = os.getenv("SUPPLIER_LOGIN_URL")
 
 def login():
     # options = webdriver.ChromeOptions()
+    # options.page_load_strategy = "eager"
+    # Block image loading to speed up page loads and save RAM/bandwidth
+    # options.add_experimental_option("prefs", {"profile.managed_default_content_settings.images": 2})
     # options.add_argument("--start-maximized")
     # options.add_argument("--disable-blink-features=AutomationControlled")
+    # options.add_argument("--disable-gpu")
+    # options.add_argument("--no-sandbox")
+    # options.add_argument("--disable-dev-shm-usage")
+    # options.add_argument("--disable-extensions")
+    # options.add_argument("--dns-prefetch-disable")
+    # options.add_argument("--disable-features=Translate,OptimizationHints")
     # driver = webdriver.Chrome(options=options)
 
     options = Options()
@@ -34,12 +46,14 @@ def login():
         options=options,
     )
 
-    wait = WebDriverWait(driver, 30)
+    wait = WebDriverWait(driver, 20)
 
     driver.get(LOGIN_URL)
-    try:
 
-        cookie = wait.until(
+    # Quick check for cookie banner (2 seconds max instead of blocking for 30s)
+    try:
+        cookie_wait = WebDriverWait(driver, 2)
+        cookie = cookie_wait.until(
             EC.element_to_be_clickable(
                 (
                     By.XPATH,
@@ -48,8 +62,11 @@ def login():
             )
         )
         driver.execute_script("arguments[0].click();", cookie)
-        time.sleep(1)
+        time.sleep(0.5)
+    except Exception:
+        pass
 
+    try:
         popups = driver.find_elements(
             By.XPATH, "//button[contains(@class, 'klaviyo-close-form')]"
         )
