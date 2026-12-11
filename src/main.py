@@ -1,4 +1,5 @@
 import sys
+import traceback
 from login import login
 from place_order import place_order
 
@@ -24,7 +25,8 @@ def main():
             sys.exit(1)
 
     except Exception as e:
-        print("MAIN ERROR:", e)
+        print(f"MAIN ERROR: {type(e).__name__}: {e}", flush=True)
+        traceback.print_exc()
         print("ORDER_FAILED")
         sys.exit(1)
 

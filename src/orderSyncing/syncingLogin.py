@@ -21,9 +21,9 @@ LOGIN_URL = os.getenv("SUPPLIER_LOGIN_URL")
 
 
 def login():
-    # options = webdriver.ChromeOptions()
-    # options.page_load_strategy = "eager"
-    # Block image loading to speed up page loads and save RAM/bandwidth
+    options = webdriver.ChromeOptions()
+    options.page_load_strategy = "eager"
+
     # options.add_experimental_option("prefs", {"profile.managed_default_content_settings.images": 2})
     # options.add_argument("--start-maximized")
     # options.add_argument("--disable-blink-features=AutomationControlled")
