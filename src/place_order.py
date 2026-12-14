@@ -7,7 +7,7 @@ from selenium.webdriver.common.actions.wheel_input import ScrollOrigin
 from selenium.webdriver.common.keys import Keys
 from selenium.common.exceptions import StaleElementReferenceException, TimeoutException
 
-BACKEND_URL = os.getenv("BACKEND_URL", "http://31.97.78.137:3005")
+BACKEND_URL = os.getenv("BACKEND_URL", "http://179.67.230.139:3005")
 # BACKEND_URL = os.getenv("BACKEND_URL", "http://localhost:3005")
 
 BILLING_ADDRESS = {

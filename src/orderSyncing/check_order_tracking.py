@@ -12,7 +12,7 @@ from selenium.webdriver.common.keys import Keys
 
 ORDER_HISTORY_URL = "https://b2b.cchobby.nl/sales/order/history/"
 # BACKEND_URL = os.getenv("BACKEND_URL", "http://localhost:3005")
-BACKEND_URL = os.getenv("BACKEND_URL", "http://31.97.78.137:3005")
+BACKEND_URL = os.getenv("BACKEND_URL", "http://179.67.230.139:3005")
 
 # ✅ Extract tracking ID from different URL formats (PostNL, DPD, DHL, GLS, etc.)
 def extract_tracking_id(href):
