@@ -87,11 +87,74 @@ def login():
                 return el
         return None
 
-    wait.until(
-        lambda d: find_visible_element("//input[@id='email' or @id='customer-email']")
-        is not None
-    )
-    email_el = find_visible_element("//input[@id='email' or @id='customer-email']")
+    # wait.until(
+    #     lambda d: find_visible_element("//input[@id='email' or @id='customer-email']")
+    #     is not None
+    # )
+    # email_el = find_visible_element("//input[@id='email' or @id='customer-email']")
+
+
+    try:
+        email_el = wait.until(
+            lambda d: find_visible_element(
+                "//input[@id='email' or @id='customer-email']"
+            )
+        )
+
+    except TimeoutException:
+        try:
+            print("========== LOGIN DEBUG ==========", flush=True)
+
+            print("Page title:", driver.title, flush=True)
+
+            current = urlsplit(driver.current_url)
+
+            print("Current host:", current.hostname, flush=True)
+            print("Current path:", current.path, flush=True)
+
+            print(
+                "Page state:",
+                driver.execute_script("return document.readyState"),
+                flush=True
+            )
+
+            print(
+                "Iframe count:",
+                len(driver.find_elements(By.TAG_NAME, "iframe")),
+                flush=True
+            )
+
+            print("Available input fields:", flush=True)
+
+            for el in driver.find_elements(By.TAG_NAME, "input"):
+                print(
+                    "ID:", el.get_attribute("id"),
+                    "Name:", el.get_attribute("name"),
+                    "Type:", el.get_attribute("type"),
+                    "Visible:", el.is_displayed(),
+                    flush=True
+                )
+
+            debug_dir = BASE_DIR / "debug"
+            debug_dir.mkdir(mode=0o700, exist_ok=True)
+
+            screenshot = debug_dir / f"login_{time.time_ns()}.png"
+
+            if driver.save_screenshot(str(screenshot)):
+                print("Screenshot saved:", screenshot, flush=True)
+
+            print("========== DEBUG END ==========", flush=True)
+
+        except Exception as debug_error:
+            print("Debug error:", debug_error, flush=True)
+
+        finally:
+            driver.quit()
+
+        raise RuntimeError("Supplier email field not found")
+
+
+
 
     print("Email field found.")
     driver.execute_script("arguments[0].scrollIntoView(true);", email_el)
@@ -99,7 +162,7 @@ def login():
     email_el.clear()
     email_el.send_keys(email_val)
     print("Waiting for password field...")
-    wait.until(
+    wait.WebDriverWait(driver, 5).until(
         lambda d: find_visible_element("//input[@id='password' or @id='pass']")
         is not None
     )
