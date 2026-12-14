@@ -12,9 +12,23 @@ from selenium.webdriver.remote.webdriver import WebDriver
 import os
 import subprocess
 
-load_dotenv()
+# load_dotenv()
+
+# LOGIN_URL = os.getenv("SUPPLIER_LOGIN_URL")
+
+from pathlib import Path
+from urllib.parse import urlsplit
+
+BASE_DIR = Path(__file__).resolve().parent.parent
+
+load_dotenv(BASE_DIR / ".env")
 
 LOGIN_URL = os.getenv("SUPPLIER_LOGIN_URL")
+
+if not LOGIN_URL:
+    raise RuntimeError("SUPPLIER_LOGIN_URL missing")
+
+print("Login host:", urlsplit(LOGIN_URL).hostname, flush=True)
 
 
 def login():
