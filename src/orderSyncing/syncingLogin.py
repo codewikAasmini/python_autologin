@@ -14,7 +14,7 @@ from selenium.common.exceptions import TimeoutException
 from dotenv import load_dotenv
 from selenium.webdriver.chrome.service import Service
 from selenium.webdriver.chrome.options import Options
-from selenium import Webdriver
+from selenium import webdriver
 import subprocess
 
 load_dotenv()
@@ -23,7 +23,7 @@ LOGIN_URL = os.getenv("SUPPLIER_LOGIN_URL")
 
 
 def login():
-    options = Webdriver.ChromeOptions()
+    options = webdriver.ChromeOptions()
     options.page_load_strategy = "eager"
 
     # options.add_experimental_option("prefs", {"profile.managed_default_content_settings.images": 2})
@@ -44,7 +44,7 @@ def login():
     options.add_argument("--disable-gpu")
     options.add_argument("--disable-blink-features=AutomationControlled")
 
-    driver = Webdriver.Remote(
+    driver = webdriver.Remote(
         command_executor="http://localhost:4444/wd/hub",
         options=options,
     )
@@ -57,7 +57,7 @@ def login():
 
 
 def _login_with_driver(driver):
-    wait = WebDriverWait(driver, 20)
+    wait = WebdriverWait(driver, 20)
 
     driver.get(LOGIN_URL)
 
