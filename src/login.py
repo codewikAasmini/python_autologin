@@ -11,7 +11,7 @@ from selenium.common.exceptions import TimeoutException
 from dotenv import load_dotenv
 from selenium.webdriver.chrome.service import Service
 from selenium.webdriver.chrome.options import Options
-from selenium.webdriver.remote.webdriver import webdriver
+from selenium.webdriver.remote.webdriver import Webdriver
 import os
 import subprocess
 
@@ -35,10 +35,10 @@ print("Login host:", urlsplit(LOGIN_URL).hostname, flush=True)
 
 
 def login():
-    # options = webdriver.ChromeOptions()
+    # options = Webdriver.ChromeOptions()
     # options.add_argument("--start-maximized")
     # options.add_argument("--disable-blink-features=AutomationControlled")
-    # driver = webdriver.Chrome(options=options)
+    # driver = Webdriver.Chrome(options=options)
 
     options = Options()
     options.add_argument("--headless=new")
@@ -46,7 +46,7 @@ def login():
     options.add_argument("--disable-gpu")
     options.add_argument("--disable-blink-features=AutomationControlled")
 
-    driver = webdriver.Remote(
+    driver = Webdriver.Remote(
         command_executor="http://localhost:4444/wd/hub",
         options=options,
     ) 

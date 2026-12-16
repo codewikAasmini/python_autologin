@@ -14,7 +14,7 @@ from selenium.common.exceptions import TimeoutException
 from dotenv import load_dotenv
 from selenium.webdriver.chrome.service import Service
 from selenium.webdriver.chrome.options import Options
-from selenium.webdriver.remote.webdriver import webdriver
+from selenium.webdriver.remote.webdriver import Webdriver
 import subprocess
 
 load_dotenv()
@@ -23,7 +23,7 @@ LOGIN_URL = os.getenv("SUPPLIER_LOGIN_URL")
 
 
 def login():
-    options = webdriver.ChromeOptions()
+    options = Webdriver.ChromeOptions()
     options.page_load_strategy = "eager"
 
     # options.add_experimental_option("prefs", {"profile.managed_default_content_settings.images": 2})
@@ -44,7 +44,7 @@ def login():
     options.add_argument("--disable-gpu")
     options.add_argument("--disable-blink-features=AutomationControlled")
 
-    driver = webdriver.Remote(
+    driver = Webdriver.Remote(
         command_executor="http://localhost:4444/wd/hub",
         options=options,
     )
@@ -63,7 +63,7 @@ def _login_with_driver(driver):
 
     # Quick check for cookie banner (2 seconds max instead of blocking for 30s)
     try:
-        cookie_wait = WebDriverWait(driver, 2)
+        cookie_wait = WebdriverWait(driver, 2)
         cookie = cookie_wait.until(
             EC.element_to_be_clickable(
                 (
