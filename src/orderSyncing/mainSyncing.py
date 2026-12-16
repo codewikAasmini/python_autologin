@@ -1,5 +1,6 @@
 import sys
 from syncingLogin import login
+from driver_factory import quit_driver
 from check_order_tracking import check_order_tracking
 from selenium.webdriver.support.ui import WebDriverWait
 import time
@@ -45,7 +46,7 @@ def main():
     finally:
         if driver:
             print("🧹 Closing browser...")
-            driver.quit()
+            quit_driver(driver)
 
 
 if __name__ == "__main__":

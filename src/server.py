@@ -1,5 +1,6 @@
 from fastapi import FastAPI
 from src.login import login
+from src.driver_factory import quit_driver
 from src.check_order_tracking import check_order_tracking
 from src.place_order import place_order
 
@@ -8,8 +9,10 @@ app = FastAPI()
 @app.post("/place-order")
 def place_order_api(order_id: str):
     driver = login()
-    supplier_no = place_order(driver, order_id)
-    driver.quit()
+    try:
+        supplier_no = place_order(driver, order_id)
+    finally:
+        quit_driver(driver)
 
     if supplier_no:
         return {
@@ -38,4 +41,4 @@ def check_order_tracking_api(
         )
         return {"success": True, **result}
     finally:
-        driver.quit()
+        quit_driver(driver)

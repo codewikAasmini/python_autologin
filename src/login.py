@@ -1,6 +1,9 @@
 import os
 import time
-from selenium import webdriver
+try:
+    from .driver_factory import create_driver, quit_driver
+except ImportError:
+    from driver_factory import create_driver, quit_driver
 from selenium.webdriver.common.by import By
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
@@ -48,6 +51,16 @@ def login():
         options=options,
     ) 
 
+
+    driver = create_driver(options, default_mode="remote")
+    try:
+        return _login_with_driver(driver)
+    except BaseException:
+        quit_driver(driver)
+        raise
+
+
+def _login_with_driver(driver):
     wait = WebDriverWait(driver, 30)
 
     driver.get(LOGIN_URL)
@@ -148,8 +161,6 @@ def login():
         except Exception as debug_error:
             print("Debug error:", debug_error, flush=True)
 
-        finally:
-            driver.quit()
 
         raise RuntimeError("Supplier email field not found")
 

@@ -1,9 +1,11 @@
 import os
 import time
 
-# Skip online chromedriver update lookup (saves 5-8s per launch)
-os.environ["SE_OFFLINE"] = "true"
 
+from pathlib import Path
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from driver_factory import create_driver, quit_driver
 from selenium import webdriver
 from selenium.webdriver.common.by import By
 from selenium.webdriver.support.ui import WebDriverWait
@@ -33,7 +35,8 @@ def login():
     # options.add_argument("--disable-extensions")
     # options.add_argument("--dns-prefetch-disable")
     # options.add_argument("--disable-features=Translate,OptimizationHints")
-    # driver = webdriver.Chrome(options=options)
+    # driver = create_driver(options, default_mode="local") 
+
 
     options = Options()
     options.add_argument("--headless=new")
@@ -46,6 +49,14 @@ def login():
         options=options,
     )
 
+    try:
+        return _login_with_driver(driver)
+    except BaseException:
+        quit_driver(driver)
+        raise
+
+
+def _login_with_driver(driver):
     wait = WebDriverWait(driver, 20)
 
     driver.get(LOGIN_URL)

@@ -1,6 +1,7 @@
 import sys
 import traceback
 from login import login
+from driver_factory import quit_driver
 from place_order import place_order
 
 def main():
@@ -33,7 +34,7 @@ def main():
     finally:
         if driver:
             print("🧹 Closing browser...")
-            driver.quit()
+            quit_driver(driver)
 
 if __name__ == "__main__":
     main()
